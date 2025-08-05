@@ -4,13 +4,16 @@ import matplotlib.pyplot as plt
 import numpy as np
 
 # 1
-df = None
+df = pd.read_csv('medical_examination.csv', header=None)
 
 # 2
-df['overweight'] = None
+height_m = df['height'] / 100
+df['overweight'] = df['weight'] / (height_m ** 2)
+df['overweight'] = (bmi > 25).astype(int)
 
 # 3
-
+df['cholesterol'] = (df['cholesterol'] > 1).astype(int)
+df['gluc'] = (df['gluc'] > 1).astype(int)
 
 # 4
 def draw_cat_plot():
