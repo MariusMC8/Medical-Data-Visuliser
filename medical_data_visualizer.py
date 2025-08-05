@@ -4,11 +4,11 @@ import matplotlib.pyplot as plt
 import numpy as np
 
 # 1
-df = pd.read_csv('medical_examination.csv', header=None)
+df = pd.read_csv('medical_examination.csv')
 
 # 2
 height_m = df['height'] / 100
-df['overweight'] = df['weight'] / (height_m ** 2)
+bmi = df['weight'] / (height_m ** 2)
 df['overweight'] = (bmi > 25).astype(int)
 
 # 3
@@ -58,21 +58,28 @@ def draw_cat_plot():
 # 10
 def draw_heat_map():
     # 11
-    df_heat = None
+    df_heat = df[
+        (df['ap_lo'] <= df['ap_hi']) &
+        (df['height'] >= df['height'].quantile(0.025)) &
+        (df['height'] <= df['height'].quantile(0.975)) &
+        (df['weight'] >= df['weight'].quantile(0.025)) &
+        (df['weight'] <= df['weight'].quantile(0.975))
+    ]
 
     # 12
-    corr = None
+    corr = df_heat.corr()
 
     # 13
-    mask = None
+    mask = np.triu(np.ones_like(corr, dtype=bool))
 
 
 
     # 14
-    fig, ax = None
+    fig, ax = plt.subplots(figsize=(12, 10))
 
     # 15
-
+    sns.heatmap(corr, mask=mask, annot=True, fmt='.1f', center=0,
+                cmap='coolwarm', square=True, linewidths=.5, cbar_kws={"shrink": .5})
 
 
     # 16
